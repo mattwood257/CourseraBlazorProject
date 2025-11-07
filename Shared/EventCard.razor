@@ -1,0 +1,43 @@
+@using EventEase.Models
+@using EventEase.Shared
+@code {
+    [Parameter] public EventModel Event { get; set; } = new();
+}
+
+@if (IsValidEvent(Event))
+{
+    <div class="event-card">
+        <h3>@(string.IsNullOrWhiteSpace(Event.Name) ? "Unnamed Event" : Event.Name)</h3>
+        <p><strong>Date:</strong> @(Event.Date == default ? "TBD" : Event.Date.ToShortDateString())</p>
+        <p><strong>Location:</strong> @(string.IsNullOrWhiteSpace(Event.Location) ? "Location TBD" : Event.Location)</p>
+
+        @if (SessionState.RegisteredUser != null)
+        {
+            <button @onclick="MarkAttended">Mark as Attended</button>
+
+            @if (SessionState.AttendedEvents.Contains(Event.Name))
+            {
+                <p class="attended">✅ You attended this event.</p>
+            }
+        }
+    </div>
+}
+else
+{
+    <div class="event-card error">
+        <p>Invalid event data.</p>
+    </div>
+}
+
+@code {
+    private bool IsValidEvent(EventModel ev) =>
+        ev != null &&
+        !string.IsNullOrWhiteSpace(ev.Name) &&
+        ev.Date != default &&
+        !string.IsNullOrWhiteSpace(ev.Location);
+
+    private void MarkAttended()
+    {
+        SessionState.AttendedEvents.Add(Event.Name);
+    }
+}

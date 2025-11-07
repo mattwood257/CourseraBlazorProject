@@ -1,0 +1,40 @@
+@page "/register"
+@using EventEase.Models
+@using EventEase.Shared
+
+<h2>Register for an Event</h2>
+
+<EditForm Model="@registration" OnValidSubmit="@HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Name:</label>
+        <InputText @bind-Value="registration.Name" />
+        <ValidationMessage For="@(() => registration.Name)" />
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <InputText @bind-Value="registration.Email" />
+        <ValidationMessage For="@(() => registration.Email)" />
+    </div>
+
+    <button type="submit">Register</button>
+</EditForm>
+
+@if (submitted)
+{
+    <p>Thank you, @registration.Name! You’re registered.</p>
+}
+
+@code {
+    private RegistrationModel registration = new();
+    private bool submitted = false;
+
+    private void HandleValidSubmit()
+    {
+        submitted = true;
+        SessionState.RegisteredUser = registration;
+    }
+}

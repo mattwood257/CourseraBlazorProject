@@ -1,0 +1,22 @@
+@page "/events"
+@using EventEase.Models
+@using EventEase.Shared
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+<h2>Upcoming Events</h2>
+
+<Virtualize Items="@events" ItemSize="80">
+    <ItemContent Context="ev">
+        <EventCard Event="ev" />
+    </ItemContent>
+</Virtualize>
+
+@code {
+    private List<EventModel> events = Enumerable.Range(1, 500).Select(i =>
+        new EventModel
+        {
+            Name = $"Event {i}",
+            Date = DateTime.Now.AddDays(i),
+            Location = $"Location {i}"
+        }).ToList();
+}
